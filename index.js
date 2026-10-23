@@ -3,6 +3,7 @@ const inputField = document.querySelector(".input-container input");
 const editButton = document.querySelector(".input-container button");
 
 const colorMode = document.querySelector("#color");
+const opacityMode = document.querySelector("#opacity");
 
 const BOARD_SIZE = 720;
 
@@ -39,7 +40,7 @@ function generatePixel() {
 
   pixel.style.width = BOARD_SIZE / size + "px";
   pixel.style.height = BOARD_SIZE / size + "px";
-  pixel.style.backgroundColor = "white";
+  pixel.style.opacity = 0;
 
   pixel.addEventListener("mouseenter", (e) => {
     draw(e.target);
@@ -50,7 +51,9 @@ function generatePixel() {
 
 function draw(pixel) {
   const color = colorMode.checked ? generateRandomColor() : "black";
-  console.log(color);
+  pixel.style.opacity = opacityMode.checked
+    ? Math.min(Number(pixel.style.opacity) + 0.1, 1)
+    : 1;
 
   pixel.style.backgroundColor = color;
 }
