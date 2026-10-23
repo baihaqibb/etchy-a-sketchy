@@ -2,6 +2,8 @@ const inputContainer = document.querySelector(".input-container");
 const inputField = document.querySelector(".input-container input");
 const editButton = document.querySelector(".input-container button");
 
+const colorMode = document.querySelector("#color");
+
 const BOARD_SIZE = 720;
 
 let size = 16;
@@ -10,7 +12,7 @@ editButton.addEventListener("click", (e) => {
   e.preventDefault();
 
   const newSize = inputField.value;
-  if (newSize > 100 || newSize < 2) {
+  if (newSize && (newSize > 100 || newSize < 2)) {
     window.alert("INVALID SIZE (must be between 2 and 100)");
     return;
   }
@@ -40,10 +42,25 @@ function generatePixel() {
   pixel.style.backgroundColor = "white";
 
   pixel.addEventListener("mouseenter", (e) => {
-    e.target.style.backgroundColor = "black";
+    draw(e.target);
   });
 
   return pixel;
+}
+
+function draw(pixel) {
+  const color = colorMode.checked ? generateRandomColor() : "black";
+  console.log(color);
+
+  pixel.style.backgroundColor = color;
+}
+
+function generateRandomColor() {
+  const r = Math.floor(Math.random() * 256);
+  const g = Math.floor(Math.random() * 256);
+  const b = Math.floor(Math.random() * 256);
+
+  return `rgb(${r}, ${g}, ${b})`;
 }
 
 function createBoard() {

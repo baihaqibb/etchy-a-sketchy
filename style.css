@@ -27,6 +27,7 @@ body {
   border: 8px solid darkcyan;
   border-radius: 8px;
   box-shadow: 0 8px 8px hsl(0, 0%, 0%, 0.2);
+  background-color: white;
 }
 
 .input-container label {
@@ -63,4 +64,9 @@ body {
 
 .input-container button:active {
   background-color: hsl(180, 100%, 17%);
+}
+
+.options-container {
+  display: flex;
+  gap: 32px;
 }
